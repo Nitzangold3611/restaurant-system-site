@@ -19,13 +19,13 @@
 - [x] **מספר וואטסאפ** 052-6718757 (972526718757) – הוכנס 5.12.2026
 - [x] **מחירי החבילות** אושרו (5.12.2026): 199/349/549 ₪ לחודש + הקמה 1,900/2,900/3,900 ₪
 - [x] **שם המותג** – תפריטון (נבדק במאגר סימני המסחר)
-- [ ] לבדוק ולרכוש דומיין (למשל tafriton.co.il) ולחבר ל-Netlify
-- [ ] (רשות) לשנות את שם הפרויקט ב-Netlify מ-magash-restaurants (משנה את כתובת netlify.app)
+- [ ] דומיין: tafriton.co.il תפוס; מועמד מוביל tafritonline.co.il – לבדוק, לרכוש ולחבר ל-Netlify
+- [x] שם הפרויקט ב-Netlify שונה ל-`tafriton` (6.12.2026): https://tafriton.netlify.app, אתר הבדיקה https://dev--tafriton.netlify.app
 - [ ] (מומלץ) ייעוץ עם עורך פטנטים / רישום סימן מסחר
 - [x] **אישור מ-Parco** להצגה כדוגמה, קישור לאתר שלהם ושמם בכרטיס בדמו – התקבל 5.12.2026
 - [ ] (רשות) ציטוט אמיתי מהבעלים של Parco
 - [x] פרויקט ב-Netlify נפתח (5.12.2026): `magash-restaurants` – https://magash-restaurants.netlify.app (Site ID ‏0484d6d8-0409-4436-9e67-3b8f7271fe63), Forms מופעל. **עוד לא נפרס**
 - [ ] בפרויקט מוגדרת כניסה עם התחברות לצוות Netlify לכל הגרסאות – לפני עלייה לציבור צריך להגביל אותה רק לגרסאות הבדיקה
 - [x] repo ב-GitHub: Nitzangold3611/restaurant-system-site – ענף dev הועלה (6.12.2026). main עוד לא קיים – ייווצר רק באישור
-- [x] הפרויקט ב-Netlify מחובר ל-repo (6.12.2026): Production = main, Branch deploys = dev. אתר הבדיקה: https://dev--magash-restaurants.netlify.app
+- [x] הפרויקט ב-Netlify מחובר ל-repo (6.12.2026): Production = main, Branch deploys = dev. אתר הבדיקה: https://dev--tafriton.netlify.app
 - [ ] דומיין
