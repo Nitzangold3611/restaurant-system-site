@@ -13,4 +13,6 @@
 - [ ] (רשות) ציטוט אמיתי מהבעלים של Parco
 - [x] פרויקט ב-Netlify נפתח (5.12.2026): `magash-restaurants` – https://magash-restaurants.netlify.app (Site ID ‏0484d6d8-0409-4436-9e67-3b8f7271fe63), Forms מופעל. **עוד לא נפרס**
 - [ ] בפרויקט מוגדרת כניסה עם התחברות לצוות Netlify לכל הגרסאות – לפני עלייה לציבור צריך להגביל אותה רק לגרסאות הבדיקה
-- [ ] לחבר את הפרויקט ל-repo ב-GitHub (Production = main, Branch deploys = dev), ודומיין
+- [x] repo ב-GitHub: Nitzangold3611/restaurant-system-site – ענף dev הועלה (6.12.2026). main עוד לא קיים – ייווצר רק באישור
+- [ ] לחבר את הפרויקט ב-Netlify ל-repo (ניצן, בממשק Netlify): Production = main, Branch deploys = dev
+- [ ] דומיין
