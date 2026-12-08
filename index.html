@@ -562,10 +562,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <label>שם העסק<input name="business" required></label>
         <label>סוג העסק
           <select name="type">
-            <option>פיצרייה</option><option>סלטים / קערות</option><option>המבורגר / אוכל מהיר</option><option>מסעדה</option><option>אחר</option>
+            <option>פיצרייה</option><option>סלטים / קערות</option><option>המבורגר / אוכל מהיר</option><option>מסעדה</option><option>בית קפה / מאפייה</option><option>אחר</option>
           </select>
         </label>
       </div>
+      <label>מייל (רשות)<input name="email" type="email" autocomplete="email" inputmode="email"></label>
       <label>מה הכי חשוב לכם? (רשות)<textarea name="message" placeholder="למשל: כרטיסייה דיגיטלית, להפסיק לשלם עמלות, מסך מטבח..."></textarea></label>
       <button class="btn btn-primary" type="submit">שלחו לי פרטים</button>
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
@@ -806,13 +807,20 @@ $$('#calc input, #calc select').forEach(i=>i.addEventListener('input',calc)); ca
 $('#leadForm').addEventListener('submit', async e=>{
   e.preventDefault(); const f=e.target, msg=$('#formMsg');
   if(!f.checkValidity()){ f.reportValidity(); return; }
-  const data=new URLSearchParams(new FormData(f)).toString();
+  const fd0=new FormData(f), data=new URLSearchParams(fd0).toString();
   msg.className='form-msg'; msg.textContent='שולח...';
+  const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
   try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});
-    if(!r.ok) throw 0;
-    msg.className='form-msg ok'; msg.textContent='תודה! נחזור אליכם בקרוב 🙏'; f.reset();
+    /* מייל לניצן דרך Resend (/api/lead) + גיבוי ב-Netlify Forms */
+    const [mail, store] = await Promise.allSettled([
+      fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(fd0))}),
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data}),
+    ]);
+    const ok = r => r.status==='fulfilled' && r.value.ok;
+    if(!ok(mail) && !ok(store)) throw 0;
+    msg.className='form-msg ok'; msg.textContent='תודה! נחזור אליכם בקרוב 🙏'; f.reset(); btn.disabled=false;
   }catch{
+    btn.disabled=false;
     const fd=new FormData(f);
     msg.className='form-msg err'; msg.innerHTML=`השליחה לא הצליחה. <a href="${waLink(`היי, אני ${fd.get('name')} מ${fd.get('business')} (${fd.get('type')}). טלפון: ${fd.get('phone')}. ${fd.get('message')||''}`)}" target="_blank" rel="noopener">שלחו לנו בוואטסאפ</a>`;
   }

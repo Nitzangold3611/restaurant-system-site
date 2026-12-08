@@ -16,3 +16,6 @@
 
 ## עבודה
 כל שינוי בענף `dev`, ברשימת `PENDING.md`. עלייה ל-main ופריסה רק באישור.
+
+## פניות במייל
+`netlify/functions/lead.mjs` – ‎/api/lead שולח פנייה דרך Resend. משתני סביבה: `RESEND_API_KEY` (סוד), `NOTIFY_TO` (ברירת מחדל nitzan@ngqa.info), `NOTIFY_FROM` (דומיין מאומת ב-Resend; כרגע ngqa.net). בדיקות: `npm test`.
