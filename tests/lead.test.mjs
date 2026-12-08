@@ -18,5 +18,7 @@ test("email escapes HTML, sets reply_to only with email, links WhatsApp", () => 
   assert.ok(m.html.includes("wa.me/972521234567"));
   const m2 = buildEmail(parseLead({ ...ok, email: "d@e.co" }).lead, { to: "x@y.z", from: "a <b@c.d>" });
   assert.equal(m2.reply_to, "d@e.co");
+  assert.match(m2.subject, /^\[אתר תפריטון\]/);
   assert.match(m2.subject, /פיצה דנה/);
+  assert.ok(m2.html.includes("מקור הפנייה: אתר תפריטון") && m2.text.startsWith("מקור הפנייה: אתר תפריטון"));
 });

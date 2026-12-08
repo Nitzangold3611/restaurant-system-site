@@ -2,7 +2,7 @@
 // משתני סביבה ב-Netlify:
 //   RESEND_API_KEY  – חובה. מפתח API מ-resend.com (סוד)
 //   NOTIFY_TO       – לאן לשלוח (ברירת מחדל nitzan@ngqa.info)
-//   NOTIFY_FROM     – השולח; הדומיין חייב להיות מאומת ב-Resend (ברירת מחדל "תפריטון <site@ngqa.net>")
+//   NOTIFY_FROM     – השולח; הדומיין חייב להיות מאומת ב-Resend (ברירת מחדל "אתר תפריטון <site@ngqa.net>")
 
 const MAX = 2000;
 const FIELDS = { name: "שם", phone: "טלפון", email: "מייל", business: "שם העסק", type: "סוג העסק", message: "הודעה" };
@@ -34,13 +34,14 @@ export function buildEmail(f, { to, from }) {
     from,
     to: [to],
     ...(f.email ? { reply_to: f.email } : {}),
-    subject: `פנייה חדשה בתפריטון: ${f.business} – ${f.name}`,
+    subject: `[אתר תפריטון] פנייה חדשה: ${f.business} – ${f.name}`,
     html: `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#1E1A16">
-<h2 style="color:#E8452C;margin:0 0 12px">פנייה חדשה מאתר תפריטון</h2>
+<div style="background:#E8452C;color:#fff;padding:10px 14px;border-radius:8px;font-weight:bold;margin-bottom:12px">📍 מקור הפנייה: אתר תפריטון – www.tafritonline.co.il</div>
+<h2 style="color:#1E1A16;margin:0 0 12px">פנייה חדשה מאתר תפריטון</h2>
 <table style="border-collapse:collapse">${rows}</table>
 <p style="margin-top:16px"><a href="tel:${esc(tel)}">📞 להתקשר</a> · <a href="https://wa.me/${esc(wa)}">💬 וואטסאפ</a></p>
 <p style="color:#6B6158;font-size:13px">נשלח מ-www.tafritonline.co.il</p></div>`,
-    text: Object.entries(FIELDS).filter(([k]) => f[k]).map(([k, l]) => `${l}: ${f[k]}`).join("\n"),
+    text: "מקור הפנייה: אתר תפריטון – www.tafritonline.co.il\n\n" + Object.entries(FIELDS).filter(([k]) => f[k]).map(([k, l]) => `${l}: ${f[k]}`).join("\n"),
   };
 }
 
@@ -54,7 +55,7 @@ export default async (req) => {
 
   const key = env("RESEND_API_KEY");
   if (!key) { console.error("RESEND_API_KEY missing"); return Response.json({ error: "השליחה לא זמינה כרגע" }, { status: 503 }); }
-  const msg = buildEmail(lead, { to: env("NOTIFY_TO") || "nitzan@ngqa.info", from: env("NOTIFY_FROM") || "תפריטון <site@ngqa.net>" });
+  const msg = buildEmail(lead, { to: env("NOTIFY_TO") || "nitzan@ngqa.info", from: env("NOTIFY_FROM") || "אתר תפריטון <site@ngqa.net>" });
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },

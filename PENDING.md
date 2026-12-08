@@ -2,7 +2,7 @@
 
 ## v0.2.1 – באתר הבדיקה (dev)
 - כתובת קנונית ו-og:url לדומיין https://www.tafritonline.co.il
-- **פניות במייל דרך Resend**: פונקציה `netlify/functions/lead.mjs` (‎/api/lead) שולחת כל פנייה ל-nitzan@ngqa.info מהשולח `תפריטון <site@ngqa.net>`; כולל קישור לחיוג ולוואטסאפ, Reply-To למייל של הפונה, מלכודת בוטים והגבלת קצב (5 בדקה). הפנייה נשמרת גם ב-Netlify Forms כגיבוי
+- **פניות במייל דרך Resend**: פונקציה `netlify/functions/lead.mjs` (‎/api/lead) שולחת כל פנייה ל-nitzan@ngqa.info מהשולח `אתר תפריטון <site@ngqa.net>`, עם נושא שמתחיל ב-"[אתר תפריטון]" ופס "מקור הפנייה: אתר תפריטון" בראש המייל; כולל קישור לחיוג ולוואטסאפ, Reply-To למייל של הפונה, מלכודת בוטים והגבלת קצב (5 בדקה). הפנייה נשמרת גם ב-Netlify Forms כגיבוי
 - בטופס: שדה מייל (רשות) ואפשרות "בית קפה / מאפייה"
 - בדיקות אוטומטיות לפונקציה (`npm test`)
 
@@ -27,7 +27,7 @@
 - [x] **שם המותג** – תפריטון (נבדק במאגר סימני המסחר)
 - [x] דומיין נרכש: www.tafritonline.co.il (8.12.2026)
 - [x] חובר ל-Netlify + DNS + תעודת HTTPS (8.12.2026)
-- [ ] להגדיר את www כדומיין הראשי ב-Netlify (כרגע www מפנה לכתובת בלי www)
+- [x] www הוגדר כדומיין הראשי (8.12.2026)
 - [x] משתני סביבה ב-Netlify: NOTIFY_TO, NOTIFY_FROM
 - [ ] **RESEND_API_KEY** – להוסיף ב-Netlify (ניצן; מפתח חדש מ-Resend בשם tafriton) ואז לבדוק שליחת פנייה
 - [x] שם הפרויקט ב-Netlify שונה ל-`tafriton` (6.12.2026): https://tafriton.netlify.app, אתר הבדיקה https://dev--tafriton.netlify.app
