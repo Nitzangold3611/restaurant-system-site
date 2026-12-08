@@ -29,7 +29,8 @@
 - [x] חובר ל-Netlify + DNS + תעודת HTTPS (8.12.2026)
 - [x] www הוגדר כדומיין הראשי (8.12.2026)
 - [x] משתני סביבה ב-Netlify: NOTIFY_TO, NOTIFY_FROM
-- [ ] **RESEND_API_KEY** – להוסיף ב-Netlify (ניצן; מפתח חדש מ-Resend בשם tafriton) ואז לבדוק שליחת פנייה
+- [x] **RESEND_API_KEY** נוסף ב-Netlify (8.12.2026, production + branch deploys)
+- [ ] לבדוק שליחת פנייה מאתר הבדיקה ולהעלות ל-main באישור
 - [x] שם הפרויקט ב-Netlify שונה ל-`tafriton` (6.12.2026): https://tafriton.netlify.app, אתר הבדיקה https://dev--tafriton.netlify.app
 - [ ] (מומלץ) ייעוץ עם עורך פטנטים / רישום סימן מסחר
 - [x] **אישור מ-Parco** להצגה כדוגמה, קישור לאתר שלהם ושמם בכרטיס בדמו – התקבל 5.12.2026
